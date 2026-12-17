@@ -6,8 +6,11 @@ import { useTheme } from "@/contexts/themeMode"
 import { CalendarDays, FileSpreadsheet, Moon, Sun } from "lucide-react"
 import { trueTerm } from "./functions/trueTerm"
 import { useRouter } from "next/navigation";
+import { useState } from "react"
+import LoadingComponent from "@/components/loading/loading"
 
 export default function PageComponentTermo() {
+    const [loading, setLoading] = useState(false)
     const { theme } = useTheme();
     const router = useRouter();
     return (
@@ -197,7 +200,15 @@ export default function PageComponentTermo() {
                     </div>
                     <div className="border-b-2 border-fundo-secundario"></div>
                     <div>
-                        <TrueTerm term={() => trueTerm(router, theme)} />
+                        <TrueTerm term={async () => { 
+                            setLoading(true) 
+                            try{
+                                await trueTerm(router, theme)
+                            } finally {
+                                setLoading(false)
+                            }
+                        }}/>
+                        <LoadingComponent loading={loading}  />
                     </div>
                 </div>
             </div>
