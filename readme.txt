@@ -2,11 +2,11 @@ App de finanças
 bibliotecas externas:
 npm install lucide-react
 MVP
-- Login (email, senha, gmail)
-- darkMode e light mode
-- redefinir senha
-- cadastro de usuario
-- adicionar Receitas (fixas, variaveis e recorrentes)
+- Login (email, senha, gmail) ok
+- darkMode e light mode ok
+- redefinir senha ok
+- cadastro de usuario ok
+- adicionar Receitas (fixas, variaveis e recorrentes)cd
 - adicionar despesas (fixas, variaveis e recorrentes)
 - cadastro de cartão (vincular dividas do cartão)
 - editar, adicionar e excluir valores, nome e etc
@@ -16,9 +16,9 @@ trilha de criação
 - configurar as cores tailwind ok
 - darkmode e lightmode ok
 - tela Login ok
-- tela redifinir senha
-- tela cadastro de usuario
-- Função de cadastrar usuario, login e redifinir senha.
+- tela redifinir senha ok
+- tela cadastro de usuario ok
+- Função de cadastrar usuario, login e redifinir senha. ok
 - logica banco de dados.
 - Tela de dashbord
 - tela de adicionar Receitas

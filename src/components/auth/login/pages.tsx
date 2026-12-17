@@ -12,6 +12,9 @@ import { Navigate } from "./types/navigateRouter";
 import Login, { } from "./functions/login";
 import LoadingComponent from "@/components/loading/loading";
 import { useUser } from "@/contexts/userContext";
+import ThemeToggle from "@/components/theme/BtnChangeMode";
+import LoginGoogle from "./functions/loginGoogle";
+import BtnGoogle from "@/components/button/buttonGoogle";
 
 
 
@@ -54,6 +57,7 @@ export default function PageComponentLogin(props: Navigate) {
                         setLoading(false)
                     }
                 }} />
+                 <BtnGoogle title="OU" callback={async () => {}} />
                 <LoadingComponent loading={loading} />
                 <div className="flex items-center gap-2 justify-center">
                     <h1 className="text-placeholder text-xs font-bold">Não tem uma conta?</h1>

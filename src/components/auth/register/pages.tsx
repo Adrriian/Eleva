@@ -11,6 +11,8 @@ import { TPRegister } from "./types/typeRG";
 import { NavigateRegister } from "./types/navigateRouter";
 import { Register } from "./functions/register";
 import LoadingComponent from "@/components/loading/loading";
+import LoginGoogle from "../login/functions/loginGoogle";
+import BtnGoogle from "@/components/button/buttonGoogle";
 
 
 
@@ -79,7 +81,7 @@ export default function PageComponentRegister(props: NavigateRegister) {
                     }
                 }}
                 />
-
+                <BtnGoogle title="OU" />
                 <LoadingComponent loading={loading} />
                 <div className="flex items-center gap-2 justify-center">
                     <h1 className="text-placeholder text-xs font-bold">Conta cria? Acesse a área de</h1>
