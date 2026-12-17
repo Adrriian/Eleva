@@ -23,7 +23,11 @@ export async function trueTerm(router: AppRouterInstance, theme: string) {
             createdAt: date,
             theme: theme,
             status: true,
-
+            UID: UID.uid,
+            name: "",
+            email: "",
+            telefone: "",
+            dataDeNasc:"",
         })
 
         router.replace('/home')
