@@ -1,11 +1,11 @@
 'use client'
 import ThemeToggle from "@/components/theme/BtnChangeMode";
-import InputComponente, { inputCom } from "@/components/Inputs/InputsGeral";
+
 import { use, useState } from "react";
 
 import Btn from "@/components/button/ButtonGeral";
 import { ArrowRight, ChartColumn, ChartPie, File, Goal, LockKeyholeIcon, Mail } from "lucide-react";
-import InputPassword from "@/components/Inputs/inputPassword";
+
 import { useRouter } from "next/navigation";
 import { TPRegister } from "./types/typeRG";
 import { NavigateRegister } from "./types/navigateRouter";
@@ -13,6 +13,10 @@ import { Register } from "./functions/register";
 import LoadingComponent from "@/components/loading/loading";
 import LoginGoogle from "../login/functions/loginGoogle";
 import BtnGoogle from "@/components/button/buttonGoogle";
+import InputComponente from "@/components/Inputs/inputGeral";
+import InputPassword from "@/components/Inputs/inputPassword";
+import BtnRouter from "@/components/button/btnRouter";
+import { useUser } from "@/contexts/userContext";
 
 
 
@@ -22,7 +26,7 @@ export default function PageComponentRegister(props: NavigateRegister) {
     const [register, setRegister] = useState<TPRegister>({ email: '', password: '', confirm: '' })
     const [loading, setLoading] = useState(false)
     const router = useRouter()
-
+ const { setUsuario } = useUser();
     const confirms = (password: string, confirm: string) => {
         if (password === "" || confirm === "") {
             setpasswordData(false)
@@ -31,7 +35,7 @@ export default function PageComponentRegister(props: NavigateRegister) {
 
         setpasswordData(true)
         setpasswordTrue(password === confirm)
-    }
+    }   
 
     return (
         <div className="w-screen flex items-center justify-center p-3 lg:w-md">
@@ -66,7 +70,7 @@ export default function PageComponentRegister(props: NavigateRegister) {
                     <h1 className={` ml-2 text-xs   ${!passwordData ? 'hidden' : 'flex'}  ${!passwordTrue ? 'text-red-500' : 'text-green-600'}`}>{!passwordTrue ? "Senhas não São iguais" : "Senha Iguais"}</h1>
                 </div>
                 <div className="flex items-center justify-end w-full sm:w-sm">
-                    <a onClick={() => router.push(props.reset)} className="text-bordo-vibrante text-sm font-bold underline cursor-pointer">Esqueceu a Senha</a>
+                     <BtnRouter title="Esqueceu a Senha?" callback={() => router.push(props.reset)} />
                 </div>
                 <Btn title="Cadastrar" lucide={ArrowRight} callback={async () => {
                     setLoading(true)
@@ -81,11 +85,12 @@ export default function PageComponentRegister(props: NavigateRegister) {
                     }
                 }}
                 />
-                <BtnGoogle title="OU" />
+                <h1 className="text-bordo-vibrante text-sm font-bold ">Ou</h1>
+                <BtnGoogle  callback={async () => {LoginGoogle(router, setUsuario)}}/>
                 <LoadingComponent loading={loading} />
                 <div className="flex items-center gap-2 justify-center">
                     <h1 className="text-placeholder text-xs font-bold">Conta cria? Acesse a área de</h1>
-                    <a onClick={() => router.push(props.login)} className="text-bordo-vibrante text-xs font-bold underline cursor-pointer">Login</a>
+                     <BtnRouter title="Login" callback={() => router.push(props.login)} />
                 </div>
             </div>
         </div>

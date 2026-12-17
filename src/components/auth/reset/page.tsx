@@ -1,5 +1,5 @@
 'use client'
-import InputComponente, { inputCom } from "@/components/Inputs/InputsGeral";
+
 import { useState } from "react";
 
 import Btn from "@/components/button/ButtonGeral";
@@ -9,6 +9,9 @@ import { useRouter } from "next/navigation";
 import { NavigateReset } from "./types/navigateRouter";
 import LoadingComponent from "@/components/loading/loading";
 import { Reset } from "./functions/reset";
+import InputComponente from "@/components/Inputs/inputGeral";
+import BtnRouter from "@/components/button/btnRouter";
+import BtnGoogle from "@/components/button/buttonGoogle";
 
 
 
@@ -37,7 +40,7 @@ export default function PageComponentReset(props: NavigateReset) {
                     <InputComponente lucide={Mail} placeholder="Digite seu Email" type='email' value={email} onChange={(e) => setEmail(e.target.value)} />
                 </div>
                 <div className="flex items-center justify-end w-full sm:w-sm">
-                    <a onClick={() => router.push(props.login)} className="text-bordo-vibrante text-sm font-bold underline cursor-pointer">Login</a>
+                     <BtnRouter title="Login" callback={() => router.push(props.login)} />
                 </div>
                 <Btn title="Enviar email" lucide={ArrowRight} callback={async () => {
                     setLoading(true)
@@ -47,10 +50,12 @@ export default function PageComponentReset(props: NavigateReset) {
                         setLoading(false)
                     }
                 }} />
-                <LoadingComponent loading={loading} />
+             <h1 className="text-bordo-vibrante text-sm font-bold ">Ou</h1>
+              <BtnGoogle />
+                <LoadingComponent loading={loading}  />
                 <div className="flex items-center gap-2 justify-center">
                     <h1 className="text-placeholder text-xs font-bold">Não tem uma conta?</h1>
-                    <a onClick={() => router.push(props.register)} className="text-bordo-vibrante text-xs font-bold underline cursor-pointer">Criar conta</a>
+                   <BtnRouter title="Criar conta" callback={() => router.push(props.register)} />
                 </div>
             </div>
         </div>

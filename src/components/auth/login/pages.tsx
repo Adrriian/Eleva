@@ -1,11 +1,11 @@
 'use client'
 
-import InputComponente, { inputCom } from "@/components/Inputs/InputsGeral";
+
 import { useState } from "react";
 
 import Btn from "@/components/button/ButtonGeral";
 import { ArrowRight, ChartColumn, ChartPie, File, Goal, LockKeyholeIcon, Mail } from "lucide-react";
-import InputPassword from "@/components/Inputs/inputPassword";
+
 import { useRouter } from "next/navigation";
 import { TpLogin } from "./types/typeLg";
 import { Navigate } from "./types/navigateRouter";
@@ -15,6 +15,9 @@ import { useUser } from "@/contexts/userContext";
 import ThemeToggle from "@/components/theme/BtnChangeMode";
 import LoginGoogle from "./functions/loginGoogle";
 import BtnGoogle from "@/components/button/buttonGoogle";
+import InputComponente from "@/components/Inputs/inputGeral";
+import InputPassword from "@/components/Inputs/inputPassword";
+import BtnRouter from "@/components/button/btnRouter";
 
 
 
@@ -44,7 +47,7 @@ export default function PageComponentLogin(props: Navigate) {
                     <InputPassword lucideOne={LockKeyholeIcon} placeholder="Digite sua Senha" value={login.password} onChange={e => setLogin({ ...login, password: e.target.value })} />
                 </div>
                 <div className="flex items-center justify-end w-full sm:w-sm">
-                    <a onClick={() => router.push(props.reset)} className="text-bordo-vibrante text-sm font-bold underline cursor-pointer">Esqueceu a Senha</a>
+                     <BtnRouter title="Esqueceu a Senha?" callback={() => router.push(props.reset)} />
                 </div>
                 <Btn title="Login" lucide={ArrowRight} callback={async () => {
                     setLoading(true)
@@ -57,11 +60,12 @@ export default function PageComponentLogin(props: Navigate) {
                         setLoading(false)
                     }
                 }} />
-                 <BtnGoogle title="OU" callback={async () => {}} />
+                <h1 className="text-bordo-vibrante text-sm font-bold ">Ou</h1>
+                 <BtnGoogle callback={async () => {LoginGoogle(router, setUsuario)}} />
                 <LoadingComponent loading={loading} />
                 <div className="flex items-center gap-2 justify-center">
                     <h1 className="text-placeholder text-xs font-bold">Não tem uma conta?</h1>
-                    <a onClick={() => router.push(props.register)} className="text-bordo-vibrante text-xs font-bold underline cursor-pointer">Criar conta</a>
+                     <BtnRouter title="Criar conta" callback={() => router.push(props.register)} />
                 </div>
             </div>
         </div>
