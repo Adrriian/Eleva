@@ -2,13 +2,23 @@
 "use client";
 import { useTheme } from "@/contexts/themeMode";
 import { Moon, Sun } from "lucide-react";
-
-export default function ThemeToggle() {
+type ThemeToggleProps = {
+    callback: (theme: string) => void;
+}
+export default function ThemeToggle(props: ThemeToggleProps) {
     const { theme, toggleTheme } = useTheme();
+
+    function handleToggle() {
+        toggleTheme();
+
+        const newTheme = theme === "light" ? "dark" : "light";
+
+        props.callback(newTheme);
+    }
 
     return (
         <button
-            onClick={toggleTheme}
+            onClick={handleToggle}
             className=" hover:opacity-80 transition-all ease-linear duration-300"
         >
             {theme === 'light' ?

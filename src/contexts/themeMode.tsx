@@ -1,8 +1,13 @@
 
 "use client";
-import { createContext, useContext, useEffect, useState, type ReactNode, } from "react";
+import { createContext,
+    useContext,
+    useEffect,
+    useState,
+    useCallback,
+    type ReactNode, } from "react";
 
-type Theme = "light" | "dark";
+type Theme = "dark" | "light";
 
 type ThemeContextType = {
     theme: Theme;
@@ -17,7 +22,7 @@ export function ThemeProvider({
 }: {
     children: ReactNode;
 }) {
-    const [theme, setThemeState] = useState<Theme>("light");
+    const [theme, setThemeState] = useState<Theme>("dark");
     const [mounted, setMounted] = useState(false);
 
     useEffect(() => {
@@ -37,13 +42,13 @@ export function ThemeProvider({
         localStorage.setItem("theme", theme);
     }, [theme, mounted]);
 
-    function setTheme(newTheme: Theme) {
-        setThemeState(newTheme);
-    }
+   const setTheme = useCallback((newTheme: Theme) => {
+    setThemeState(newTheme);
+}, []);
 
     function toggleTheme() {
         setThemeState((current) =>
-            current === "light" ? "dark" : "light"
+            current === "dark" ? "light" : "dark"
         );
     }
 

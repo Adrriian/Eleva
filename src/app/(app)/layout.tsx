@@ -1,7 +1,9 @@
 'use client'
 import ThemeToggle from "@/components/theme/BtnChangeMode";
-import { ThemeProvider } from "@/contexts/themeMode";
-import { UserProvider } from "@/contexts/userContext";
+import SaveTheme from "@/components/theme/functions/saveTheme";
+import ThemeSync from "@/components/theme/functions/ThemeSync";
+import { ThemeProvider, useTheme } from "@/contexts/themeMode";
+import { UserProvider, useUser } from "@/contexts/userContext";
 import { BookOpen, ChartNoAxesColumnIncreasing, CircleX, CreditCard, Goal, LayoutDashboard, Menu, UserCog, UserRound, UserRoundCog } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -21,7 +23,9 @@ export default function RootLayoutApp({
     }
 
     const [select, setSelect] = useState('home')
-
+    const { usuario } = useUser();
+    console.log(usuario?.UID)
+    const theme = useTheme();
     const router = useRouter()
     return (
         <html>
@@ -106,7 +110,11 @@ export default function RootLayoutApp({
                                 <h1 className="hidden m-auto text-center text-3xl text-bordo-vibrante lg:flex ">Bem Vindo ao Eleva</h1>
                             </div>
                             <div className="flex items-center justify-end gap-2">
-                                <ThemeToggle />
+                                <ThemeToggle
+                                    callback={(newTheme) => {
+                                        SaveTheme(usuario?.UID || '', newTheme);
+                                    }}
+                                />
                                 <div onClick={() => {
                                     setSelect('perfil')
                                     router.push('/perfil')
@@ -115,11 +123,12 @@ export default function RootLayoutApp({
                                 </div>
                             </div>
                         </div>
-                         <UserProvider>
-                         <ThemeProvider>
-                        {children}
+                        <ThemeProvider>
+                            <UserProvider>
+                                <ThemeSync />
+                                {children}
+                            </UserProvider>
                         </ThemeProvider>
-                        </UserProvider>
                     </div>
                 </div>
             </body>

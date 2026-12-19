@@ -9,7 +9,7 @@ export default function BooksCoursesPage() {
     return (
         <main className="flex items-center justify-center bg-fundo-secundario ">
             <h1 className="text-4xl text-white">Bem-vindo a livros e cursos</h1>
-            <ThemeToggle />
+            
         </main>
     );
 }
