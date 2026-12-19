@@ -3,6 +3,7 @@ import ThemeToggle from "@/components/theme/BtnChangeMode";
 import SaveTheme from "@/components/theme/functions/saveTheme";
 import ThemeSync from "@/components/theme/functions/ThemeSync";
 import { ThemeProvider, useTheme } from "@/contexts/themeMode";
+
 import { UserProvider, useUser } from "@/contexts/userContext";
 import { BookOpen, ChartNoAxesColumnIncreasing, CircleX, CreditCard, Goal, LayoutDashboard, Menu, UserCog, UserRound, UserRoundCog } from "lucide-react";
 import { useRouter } from "next/navigation";
