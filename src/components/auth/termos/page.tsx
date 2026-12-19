@@ -1,18 +1,21 @@
 'use client'
 
 import TrueTerm from "@/components/Inputs/ComponentTrueTerm"
-import ThemeToggle from "@/components/theme/BtnChangeMode"
 import { useTheme } from "@/contexts/themeMode"
 import { CalendarDays, FileSpreadsheet, Moon, Sun } from "lucide-react"
 import { trueTerm } from "./functions/trueTerm"
 import { useRouter } from "next/navigation";
 import { useState } from "react"
 import LoadingComponent from "@/components/loading/loading"
+import ThemeToggle from "@/components/theme/BtnChangeMode"
+import SaveTheme from "@/components/theme/functions/saveTheme"
+import { useUser } from "@/contexts/userContext"
 
 export default function PageComponentTermo() {
     const [loading, setLoading] = useState(false)
     const { theme } = useTheme();
     const router = useRouter();
+    const { usuario } = useUser();
     return (
         <div className="w-screen h-screen flex flex-col  ">
             <div className="w-screen flex justify-between bg-bordo-escuro p-3">
@@ -21,7 +24,11 @@ export default function PageComponentTermo() {
                     <h1 className="text-4xl text-texto-terceiro">Eleva</h1>
                 </div>
                 <div className="flex  items-center rounded-full">
-                    <ThemeToggle />
+                    <ThemeToggle
+                        callback={(newTheme) => {
+                            SaveTheme(usuario?.UID || '', newTheme);
+                        }}
+                    />
                 </div>
             </div>
             <div className="h-full overflow-x-hidden flex justify-center px-6 py-3 ">
@@ -200,15 +207,15 @@ export default function PageComponentTermo() {
                     </div>
                     <div className="border-b-2 border-fundo-secundario"></div>
                     <div>
-                        <TrueTerm term={async () => { 
-                            setLoading(true) 
-                            try{
+                        <TrueTerm term={async () => {
+                            setLoading(true)
+                            try {
                                 await trueTerm(router, theme)
                             } finally {
                                 setLoading(false)
                             }
-                        }}/>
-                        <LoadingComponent loading={loading}  />
+                        }} />
+                        <LoadingComponent loading={loading} />
                     </div>
                 </div>
             </div>

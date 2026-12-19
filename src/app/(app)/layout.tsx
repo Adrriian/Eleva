@@ -25,7 +25,6 @@ export default function RootLayoutApp({
 
     const [select, setSelect] = useState('home')
     const { usuario } = useUser();
-    console.log(usuario?.UID)
     const theme = useTheme();
     const router = useRouter()
     return (
