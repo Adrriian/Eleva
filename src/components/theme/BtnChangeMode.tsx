@@ -9,13 +9,13 @@ export default function ThemeToggle() {
     return (
         <button
             onClick={toggleTheme}
-            className="transition hover:opacity-80 "
+            className=" hover:opacity-80 transition-all ease-linear duration-300"
         >
             {theme === 'light' ?
-                <div className="bg-slate-900 p-2 rounded-full">
+                <div className="bg-slate-900 p-1 rounded-full lg:p-2 cursor-pointer hover:p-3 transition-all ease-linear duration-300">
                     <Moon className="text-white" />
                 </div> :
-                <div className="bg-white p-2 rounded-full">
+                <div className="bg-white p-1 rounded-full lg:p-2 cursor-pointer hover:p-3 transition-all ease-linear duration-300">
                     <Sun className="text-yellow-600" />
                 </div>
             }

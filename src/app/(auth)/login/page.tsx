@@ -1,8 +1,6 @@
 'use client'
 import { ChartColumn, ChartPie, Goal } from "lucide-react";
-
 import PageComponentLogin from "@/components/auth/login/pages";
-import ThemeToggle from "@/components/theme/BtnChangeMode";
 
 export default function PageLogin() {
     return (
