@@ -3,7 +3,7 @@
 import { createContext, useContext, useState, ReactNode } from "react";
 
 export type Usuario = {
-    nome: string;
+    name: string;
     email: string;
     UID: string;
     dataDeNasc: string;
