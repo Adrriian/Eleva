@@ -1,19 +1,8 @@
 'use client'
 import { ChartColumn, ChartPie, Goal } from "lucide-react";
 import PageComponentLogin from "@/components/auth/login/pages";
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
-import { useUser } from "@/contexts/userContext";
-import { FinalizarLoginGoogle } from "@/components/auth/login/functions/loginGoogle";
 
 export default function PageLogin() {
-    const router = useRouter();
-    const { setUsuario } = useUser();
-
-    useEffect(() => {
-        FinalizarLoginGoogle(router, setUsuario);
-    }, []);
-
     return (
         <main className="w-full">
             <div className="flex flex-col  sm:items-center lg:items-center lg:flex-row lg:justify-around lg:w-full " >
