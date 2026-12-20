@@ -1,60 +1,88 @@
-import { auth, db } from "@/app/utils/firebase"
-import { GoogleAuthProvider, signInWithPopup } from "firebase/auth"
+import { auth, db } from "@/app/utils/firebase";
+
+import {
+    GoogleAuthProvider,
+    signInWithPopup,
+    signInWithRedirect,
+    getRedirectResult,
+    type User
+} from "firebase/auth";
+
 import type { AppRouterInstance } from "next/dist/shared/lib/app-router-context.shared-runtime";
+
 import { doc, getDoc, setDoc } from "firebase/firestore";
+
 import { Usuario } from "@/contexts/userContext";
 
-export default async function LoginGoogle(router: AppRouterInstance, setUsuario: (usuario: Usuario | null) => void) {
+async function processarUsuario(
+    user: User,
+    router: AppRouterInstance,
+    setUsuario: (usuario: Usuario | null) => void
+) {
+    const UID = user.uid;
 
+    const ref = doc(db, "users", UID);
+    const snap = await getDoc(ref);
+
+    if (snap.exists()) {
+        const data = snap.data() as Usuario;
+
+        setUsuario(data);
+
+        if (data.status === true && data.termosAceitos === true) {
+            router.replace("/home");
+        } else {
+            router.replace("/termos");
+        }
+
+    } else {
+        await setDoc(ref, {});
+        router.replace("/termos");
+    }
+}
+
+export default async function LoginGoogle(
+    router: AppRouterInstance,
+    setUsuario: (usuario: Usuario | null) => void
+) {
     const provider = new GoogleAuthProvider();
 
     try {
+        // Identifica se está acessando pelo celular
+        const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+        if (mobile) {
+            await signInWithRedirect(auth, provider);
+            return;
+        }
+
+        // Login pelo computador
         const result = await signInWithPopup(auth, provider);
 
-        const user = result.user;
-        const UID =  user.uid;
-
-        const ref = doc(db, 'users', UID)
-        const snap = await getDoc(ref);
-
-       if (snap.exists()) {
-    const data = snap.data() as Usuario;
-    setUsuario(data);
-
-    if (data.status === true && data.termosAceitos === true) {
-        router.replace('/home');
-    } else {
-        router.replace('/termos');
-    }
-
-} else {
-    await setDoc(ref, {});
-    router.replace('/termos');
-}
-
+        await processarUsuario(result.user, router, setUsuario);
 
     } catch (error: any) {
-        switch (error.code) {
+        console.error("Erro no login Google:", error);
 
-            case "auth/invalid-email":
-                alert("E-mail inválido.");
-                break;
+        alert("Erro ao realizar login com Google.");
+    }
+}
 
-            case "auth/invalid-credential":
-                alert("E-mail ou senha incorretos.");
-                break;
+// Recupera o login após retornar do Google
+export async function FinalizarLoginGoogle(
+    router: AppRouterInstance,
+    setUsuario: (usuario: Usuario | null) => void
+) {
+    try {
+        const result = await getRedirectResult(auth);
 
-            case "auth/user-disabled":
-                alert("Esta conta está desativada.");
-                break;
-
-            case "auth/too-many-requests":
-                alert("Muitas tentativas. Tente novamente mais tarde.");
-                break;
-
-            default:
-                alert("Erro ao realizar login.");
-                console.log(error);
+        if (result) {
+            await processarUsuario(result.user, router, setUsuario);
         }
+
+    } catch (error) {
+        console.error("Erro ao recuperar login Google:", error);
+
+        alert("Erro ao finalizar autenticação com Google.");
     }
 }

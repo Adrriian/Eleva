@@ -10,6 +10,7 @@ import LoadingComponent from "@/components/loading/loading"
 import ThemeToggle from "@/components/theme/BtnChangeMode"
 import SaveTheme from "@/components/theme/functions/saveTheme"
 import { useUser } from "@/contexts/userContext"
+import { useEffect } from "react";
 
 export default function PageComponentTermo() {
     const [loading, setLoading] = useState(false)

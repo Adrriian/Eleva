@@ -26,6 +26,7 @@ export default function PageComponentLogin(props: Navigate) {
     const [loading, setLoading] = useState(false)
     const router = useRouter()
     const { setUsuario } = useUser();
+    
     return (
         <div className="w-screen flex items-center justify-center p-3 lg:w-md">
             <div className="w-full bg-fundo-secundario  flex flex-col items-center gap-6 p-5 rounded sm:items-center sm:rounded-3xl md:w-md">
