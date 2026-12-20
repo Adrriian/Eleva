@@ -50,7 +50,7 @@ export default function RootLayoutApp({
                                     setSelect('home')
                                     router.push('/home')
                                 }}
-                                    className={`bg-bordo p-2 flex gap-2 items-center rounded hover:p-3 hover:cursor-pointer hover:bg-bordo-vibrante-hover-togle transition-all ease-linear duration-300} ${select === 'home' ? 'bg-bordo-vibrante' : ''}`}>
+                                    className={`bg-bordo p-2 w-60 flex gap-2 items-center rounded hover:p-3 hover:cursor-pointer hover:bg-bordo-vibrante-hover-togle transition-all ease-linear duration-300} ${select === 'home' ? 'bg-bordo-vibrante' : ''}`}>
                                     <LayoutDashboard className="text-white" />
                                     <h1 className="text-white">Dashboard</h1>
                                 </div>
@@ -58,28 +58,29 @@ export default function RootLayoutApp({
                                     setSelect('metas')
                                     router.push('/metas')
                                 }}
-                                    className={`bg-bordo p-2 flex gap-2 items-center rounded hover:p-3 hover:cursor-pointer hover:bg-bordo-vibrante-hover-togle transition-all ease-linear duration-300} ${select === 'metas' ? 'bg-bordo-vibrante' : ''}`}>
+                                    className={`bg-bordo p-2  w-60 flex gap-2 items-center rounded hover:p-3 hover:cursor-pointer hover:bg-bordo-vibrante-hover-togle transition-all ease-linear duration-300} ${select === 'metas' ? 'bg-bordo-vibrante' : ''}`}>
                                     <Goal className="text-white" />
                                     <h1 className="text-white">Metas</h1>
                                 </div>
                                 <div onClick={() => {
                                     setSelect('invest')
                                     router.push('/invest')
-                                }} className={`bg-bordo p-2 flex gap-2 items-center rounded hover:p-3 hover:cursor-pointer hover:bg-bordo-vibrante-hover-togle transition-all ease-linear duration-300} ${select === 'invest' ? 'bg-bordo-vibrante' : ''}`}>
+                                }}
+                                    className={`bg-bordo p-2  w-60 flex gap-2 items-center rounded hover:p-3 hover:cursor-pointer hover:bg-bordo-vibrante-hover-togle transition-all ease-linear duration-300} ${select === 'invest' ? 'bg-bordo-vibrante' : ''}`}>
                                     <ChartNoAxesColumnIncreasing className="text-white" />
                                     <h1 className="text-white">Investimentos</h1>
                                 </div>
                                 <div onClick={() => {
                                     setSelect('card')
                                     router.push('/card')
-                                }} className={`bg-bordo p-2 flex gap-2 items-center rounded hover:p-3 hover:cursor-pointer hover:bg-bordo-vibrante-hover-togle transition-all ease-linear duration-300} ${select === 'card' ? 'bg-bordo-vibrante' : ''}`}>
+                                }} className={`bg-bordo p-2  w-60 flex gap-2 items-center rounded hover:p-3 hover:cursor-pointer hover:bg-bordo-vibrante-hover-togle transition-all ease-linear duration-300} ${select === 'card' ? 'bg-bordo-vibrante' : ''}`}>
                                     <CreditCard className="text-white" />
                                     <h1 className="text-white">Cartões</h1>
                                 </div>
                                 <div onClick={() => {
                                     setSelect('booksandcourses')
                                     router.push('/booksandcourses')
-                                }} className={`bg-bordo p-2 flex items-center gap-2 rounded hover:p-3 hover:cursor-pointer hover:bg-bordo-vibrante-hover-togle transition-all ease-linear duration-300} ${select === 'booksandcourses' ? 'bg-bordo-vibrante' : ''}`}>
+                                }} className={`bg-bordo p-2  w-60 flex gap-2 items-center rounded hover:p-3 hover:cursor-pointer hover:bg-bordo-vibrante-hover-togle transition-all ease-linear duration-300} ${select === 'booksandcourses' ? 'bg-bordo-vibrante' : ''}`}>
                                     <BookOpen className="text-white" />
                                     <h1 className="text-white">Cursos e Livros</h1>
                                 </div>
@@ -91,7 +92,7 @@ export default function RootLayoutApp({
                                 <div onClick={() => {
                                     setSelect('perfil')
                                     router.push('/perfil')
-                                }} className={`bg-bordo flex gap-2 items-center hover:p-3 p-2 m-2 rounded hover:cursor-pointer hover:bg-bordo-vibrante-hover-togle transition-all ease-linear duration-300} ${select === 'perfil' ? 'bg-bordo-vibrante' : ''}`}>
+                                }} className={`bg-bordo flex gap-2 w-60 items-center hover:p-3 p-2 m-5 rounded hover:cursor-pointer hover:bg-bordo-vibrante-hover-togle transition-all ease-linear duration-300} ${select === 'perfil' ? 'bg-bordo-vibrante' : ''}`}>
                                     <UserCog className="text-white" />
                                     <h1 className="text-xl text-white">Perfil</h1>
                                 </div>

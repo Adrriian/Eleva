@@ -11,9 +11,10 @@
   --bordo-vibrante-togle: #9c1138;
     --bordo-vibrante-hover-togle: #E04470;
   --bordas-input: #303036;
-  --fundo-principal: #cecbcb;
+  --fundo-principal: #ebeaea;
   --fundo-secundario: #F7F5F6;
   --fundo-terceiro: #141417;
+   --fundo-quarto: #ebeaea;
   --fundo-card: #d5d5d5;
   --bg-input: #FFFFFF;
   --texto-principal: #252126;
@@ -39,6 +40,7 @@
   --fundo-principal: #0A0A0C;
   --fundo-secundario: #141417;
   --fundo-terceiro: #F7F5F6;
+   --fundo-quarto: #0A0A0C;
   --fundo-card: #2222b3;
   --bg-input: #353535;
   --texto-principal: #F5F3F5;
@@ -67,6 +69,7 @@
   --color-fundo-principal: var(--fundo-principal);
   --color-fundo-secundario: var(--fundo-secundario);
   --color-fundo-terceiro: var(--fundo-terceiro);
+   --color-fundo-quarto: var(--fundo-quarto);
   --color-fundo-card: var(--fundo-card);
   --color-bg-input: var(--bg-input);
   --color-texto-principal: var(--texto-principal);
