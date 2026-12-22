@@ -16,7 +16,7 @@ export default function InvestPage() {
                     <h1 className=" text-xs text-placeholder">Gerencie suas informações e personalize sua experiência.</h1>
                 </div>
                 <div className="flex flex-col gap-5 bg-bordo p-3 rounded-2xl sm:flex-row sm:items-center sm:justify-center md:justify-start md:gap-10 ">
-                    <div className="flex gap-2 items-center sm:flex-col sm:justify-center 3xs:bg-amber-400">
+                    <div className="flex gap-2 items-center sm:flex-col sm:justify-center">
                         <div className="p-5 border-4 border-amber-400 rounded-full w-20 h-20 flex justify-center items-center ">
                             <CircleUserRound className="text-white w-20 h-20" />
                         </div>
