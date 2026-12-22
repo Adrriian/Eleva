@@ -10,6 +10,9 @@ export type Usuario = {
     status: boolean;
     termosAceitos: boolean;
     theme: "light" | "dark";
+    telefone:string;
+     plano:string;
+    
 };
 
 type UserContextType = {

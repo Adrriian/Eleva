@@ -28,7 +28,6 @@ export default function RootLayoutApp({
     const theme = useTheme();
     const router = useRouter()
     return (
-        <html>
             <body>
                 <div className="w-screen h-screen flex bg-fundo-principal">
                     <div className={`bg-fundo-secundario transition-all ease-linear border-r-2 border-fundo-principal duration-300 overflow-hidden h-full inset-0 z-999 absolute lg:w-75 lg:static ${!menu ? 'w-0' : 'w-full'}`}>
@@ -133,6 +132,5 @@ export default function RootLayoutApp({
                     </div>
                 </div>
             </body>
-        </html>
     );
 }

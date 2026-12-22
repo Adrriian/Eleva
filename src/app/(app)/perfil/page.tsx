@@ -2,7 +2,7 @@
 import ThemeToggle from "@/components/theme/BtnChangeMode";
 import { useEffect } from "react";
 import { useUser } from "@/contexts/userContext";
-import { ArrowRightToLine, CalendarDays, ChartNoAxesCombined, CircleUserRound, FileText, Landmark, Mail, Smartphone, Target, User } from "lucide-react";
+import { ArrowRightToLine, CalendarDays, ChartNoAxesCombined, CircleUserRound, Crown, FileText, Landmark, Mail, Smartphone, Target, User } from "lucide-react";
 import Btn from "@/components/button/ButtonGeral";
 
 export default function InvestPage() {
@@ -21,10 +21,10 @@ export default function InvestPage() {
                             <CircleUserRound className="text-white w-20 h-20" />
                         </div>
                         <div className="flex flex-col gap-2 box-border">
-                            <h1 className="text-md font-semibold text-white">{usuario?.name || 'Sem Nome'}</h1>
+                            <h1 className="text-md font-semibold text-white">{usuario?.name ? usuario?.name : 'Sem Nome'}</h1>
                             <div className="flex gap-2 items-center ">
                                 <Mail className="text-white w-5 h-5" />
-                                <h1 className="text-xs text-gray-400 whitespace-normal break-all">{usuario?.email || 'Sem Email'}</h1>
+                                <h1 className="text-xs text-gray-400 whitespace-normal break-all">{usuario?.email ? usuario?.email : 'Sem Email'}</h1>
                             </div>
                         </div>
                     </div>
@@ -35,21 +35,21 @@ export default function InvestPage() {
                                 <Landmark className="text-amber-400 w-5 h-5" />
                                 <h1 className="text-gray-400 text-sm">Patrimônio:</h1>
                             </div>
-                            <h1 className="text-sm text-white">{usuario?.patrimony || 'Sem Patrimônio'}</h1>
+                            <h1 className="text-sm text-white">{'Sem Patrimônio'}</h1>
                         </div>
                         <div className="flex gap-2 items-center">
                             <div className="flex gap-2 justify-center items-center">
                                 <ChartNoAxesCombined className="text-amber-400 w-5 h-5" />
                                 <h1 className="text-gray-400 text-sm">Investimento:</h1>
                             </div>
-                            <h1 className="text-sm text-white">{usuario?.investment || 'Sem Investimento'}</h1>
+                            <h1 className="text-sm text-white">{'Sem Investimento'}</h1>
                         </div>
                         <div className="flex gap-2 items-center">
                             <div className="flex gap-2 justify-center items-center">
                                 <Target className="text-amber-400 w-5 h-5" />
                                 <h1 className="text-gray-400 text-sm">Metas:</h1>
                             </div>
-                            <h1 className="text-sm text-white">{usuario?.goals || 'Sem Metas'}</h1>
+                            <h1 className="text-sm text-white">{'Sem Metas'}</h1>
                         </div>
                     </div>
                 </div>
@@ -62,19 +62,23 @@ export default function InvestPage() {
                     </div>
                      <div className="flex gap-2 items-center">
                         <User   className="text-bordo-vibrante w-5 h-5" />
-                        <h1 className="text-fundo-terceiro font-bold text-xs">{usuario?.name || 'Sem Nome'}</h1>
+                        <h1 className="text-fundo-terceiro font-bold text-xs">{usuario?.name ? usuario?.name : 'Sem Nome'}</h1>
                     </div>
                     <div className="flex gap-2 items-center">
                         <Mail className="text-bordo-vibrante w-5 h-5" />
-                        <h1 className="text-fundo-terceiro font-bold text-xs">{usuario?.email || 'Sem Email'}</h1>
+                        <h1 className="text-fundo-terceiro font-bold text-xs">{usuario?.email ? usuario?.email : 'Sem Email'}</h1>
                     </div>
                     <div className="flex gap-2 items-center">
                         <Smartphone className="text-bordo-vibrante w-5 h-5" />
-                        <h1 className="text-fundo-terceiro font-bold text-xs">{usuario ?.phone || 'Sem Telefone'}</h1>
+                        <h1 className="text-fundo-terceiro font-bold text-xs">{usuario?.telefone ? usuario?.telefone : 'Sem Telefone'}</h1>
                     </div>
                     <div className="flex gap-2 items-center">
                         <CalendarDays  className="text-bordo-vibrante w-5 h-5" />
-                        <h1 className="text-fundo-terceiro font-bold text-xs">{usuario?.birthDate || 'Sem Data de Nascimento'}</h1>
+                        <h1 className="text-fundo-terceiro font-bold text-xs">{usuario?.dataDeNasc ? usuario?.dataDeNasc : 'Sem Data de Nascimento'}</h1>
+                    </div>
+                    <div className="flex gap-2 items-center">
+                        <Crown   className="text-bordo-vibrante w-5 h-5" />
+                        <h1 className="text-fundo-terceiro font-bold text-xs">{usuario?.plano ? usuario?.plano : 'ERRO: Plano não encontrado'}</h1>
                     </div>
                     <div className="flex border-2 border-bordo-escuro gap-2 items-center justify-center p-2 rounded-lg hover:border-bordo-vibrante hover:cursor-pointer hover:gap-3 transition-all ease-linear duration-300">
                         <ArrowRightToLine className="text-bordo-vibrante w-5 h-5" />
