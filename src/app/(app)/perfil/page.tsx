@@ -9,7 +9,7 @@ export default function InvestPage() {
     const { usuario } = useUser();
 
     return (
-        <main className="flex bg-fundo-secundario h-screen">
+        <main className="flex items-center justify-center bg-fundo-secundario h-screen">
             <div className="flex flex-col gap-5 p-4 pt-5">
                 <div className="flex flex-col gap-1">
                     <h1 className="text-3xl font-bold text-bordo-vibrante">Meu Perfil</h1>
