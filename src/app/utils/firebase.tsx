@@ -7,12 +7,12 @@ import { getFirestore } from "firebase/firestore";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-    apiKey: "AIzaSyDI4jR9kxmcUhgGNFYdbBr9v4Dzdu08cto",
-    authDomain: "eleva-7f935.firebaseapp.com",
-    projectId: "eleva-7f935",
-    storageBucket: "eleva-7f935.firebasestorage.app",
-    messagingSenderId: "124820676391",
-    appId: "1:124820676391:web:e5974d7758654d5b4fd302"
+  apiKey: "AIzaSyDI4jR9kxmcUhgGNFYdbBr9v4Dzdu08cto",
+  authDomain: "eleva-7f935.firebaseapp.com",
+  projectId: "eleva-7f935",
+  storageBucket: "eleva-7f935.firebasestorage.app",
+  messagingSenderId: "124820676391",
+  appId: "1:124820676391:web:e5974d7758654d5b4fd302"
 };
 
 // Initialize Firebase
