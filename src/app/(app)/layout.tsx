@@ -29,7 +29,7 @@ export default function RootLayoutApp({
     const router = useRouter()
     return (
             <body>
-                <div className=" flex bg-fundo-principal">
+                <div className="w-screen h-screen flex bg-fundo-principal">
                     <div className={`bg-fundo-secundario transition-all ease-linear border-r-2 border-fundo-principal duration-300 overflow-hidden h-full inset-0 z-999 absolute lg:w-75 lg:static ${!menu ? 'w-0' : 'w-72'}`}>
                         <div onClick={closeMenu} className="ml-5  flex gap-3 px-3 pt-7 pb-3 justify-between items-center">
                             <div className="flex gap-5 items-center">
