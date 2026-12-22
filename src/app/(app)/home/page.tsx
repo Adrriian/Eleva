@@ -11,11 +11,11 @@ export default function HomePage() {
 
     useEffect(() => {
         const uid = auth.currentUser?.uid;
-        
+
         if (!uid) return;
 
         async function carregarDados() {
-            const data = await getDataUser(uid);
+            const data = await getDataUser(uid ? uid : "");
 
             if (data) {
                 setUsuario(data);
