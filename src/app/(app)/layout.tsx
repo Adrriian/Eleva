@@ -29,8 +29,8 @@ export default function RootLayoutApp({
     const router = useRouter()
     return (
             <body>
-                <div className="w-screen h-screen flex bg-fundo-principal">
-                    <div className={`bg-fundo-secundario transition-all ease-linear border-r-2 border-fundo-principal duration-300 overflow-hidden h-full inset-0 z-999 absolute lg:w-75 lg:static ${!menu ? 'w-0' : 'w-full'}`}>
+                <div className=" flex bg-fundo-principal">
+                    <div className={`bg-fundo-secundario transition-all ease-linear border-r-2 border-fundo-principal duration-300 overflow-hidden h-full inset-0 z-999 absolute lg:w-75 lg:static ${!menu ? 'w-0' : 'w-72'}`}>
                         <div onClick={closeMenu} className="ml-5  flex gap-3 px-3 pt-7 pb-3 justify-between items-center">
                             <div className="flex gap-5 items-center">
                                 <img src="/assests/logo/logo3.svg" className="w-10" />
@@ -98,10 +98,9 @@ export default function RootLayoutApp({
 
                             </div>
                         </div>
-
                     </div>
-                    <div className="flex flex-col w-full lg:justify-start ">
-                        <div className="w-full bg-fundo-secundario p-3 flex justify-between items-center  gap-2 border-b-2 border-fundo-principal lg:flex  lg:justify-center lg:gap-5 lg:items-center">
+                    <div className="flex flex-col w-full lg:justify-start">
+                        <div className=" bg-fundo-secundario p-3 flex justify-between items-center gap-2 border-b-2 border-fundo-principal lg:flex  lg:justify-center lg:gap-5 lg:items-center">
                             <div onClick={openMenu} className="lg:hidden">
                                 <Menu size={28} className="text-bordo-vibrante" />
                             </div>
