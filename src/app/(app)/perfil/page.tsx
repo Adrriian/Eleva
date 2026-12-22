@@ -16,7 +16,7 @@ export default function InvestPage() {
                     <h1 className=" text-xs text-placeholder">Gerencie suas informações e personalize sua experiência.</h1>
                 </div>
                 <div className="flex flex-col gap-5 bg-bordo p-3 rounded-2xl sm:flex-row sm:items-center sm:justify-center md:justify-start md:gap-10 ">
-                    <div className="flex gap-2 items-center sm:flex-col sm:justify-center md:flex-none">
+                    <div className="flex gap-2 items-center sm:flex-col sm:justify-center 3xs:bg-amber-400">
                         <div className="p-5 border-4 border-amber-400 rounded-full w-20 h-20 flex justify-center items-center ">
                             <CircleUserRound className="text-white w-20 h-20" />
                         </div>
@@ -29,7 +29,7 @@ export default function InvestPage() {
                         </div>
                     </div>
                     <div className="border border-placeholder/50 sm:hidden"></div>
-                    <div className="flex flex-col gap-3 xs:flex-1 xs:justify-center xs:ml-4 sm:ml-0 sm:flex-row md:flex-1 md:gap-10 md:justify-start  3xl:items-end 3xl:justify-end 3xl:gap-0  ">
+                    <div className="flex flex-col gap-3 xs:flex-1 xs:justify-center xs:ml-4 sm:ml-0 sm:flex-row md:gap-10 md:justify-start">
                         <div className="flex gap-2 items-center sm:flex-col sm:border-l-2 sm:border-placeholder/50 sm:rounded-l-xs  sm:pl-3 sm:items-center sm:justify-center md:flex-col md:gap-0 md:justify-center md:items-center">
                             <div className="flex gap-2 justify-center items-center sm:flex-col  md:flex-col">
                                 <Landmark className="text-amber-400 w-5 h-5 md:w-8 md:h-8" />
