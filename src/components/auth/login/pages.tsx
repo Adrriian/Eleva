@@ -32,15 +32,15 @@ export default function PageComponentLogin(props: Navigate) {
             <div className="w-full bg-fundo-secundario  flex flex-col items-center gap-6 p-5 rounded sm:items-center sm:rounded-3xl md:w-md">
                 <div className="flex items-center justify-center mt-10 gap-3">
 
-                    <h1 className="text-bordo-vibrante font-bold text-5xl">Eleva</h1>
+                    <h1 className="text-bordo-vibrante font-bold text-5xl font-comfortaa">Eleva</h1>
                 </div>
                 <div className="flex flex-col gap-3 justify-center items-center">
                     <div className="flex items-center gap-2">
-                        <h1 className="font-bold text-2xl text-texto-secundario ">Bem vindo</h1>
-                        <h1 className="font-bold text-bordo-vibrante text-2xl">de volta!</h1>
+                        <h1 className="font-bold text-2xl text-texto-secundario font-inter">Bem vindo</h1>
+                        <h1 className="font-bold text-bordo-vibrante text-2xl font-inter" >de volta!</h1>
                     </div>
                     <div className="flex items-center justify-center w-full">
-                        <h1 className="text-placeholder text-sm">Acesse sua conta e continue no controle das suas finanças</h1>
+                        <h1 className="text-placeholder text-sm font-poppins">Acesse sua conta e continue no controle das suas finanças</h1>
                     </div>
                 </div>
                 <div className="w-full flex flex-col gap-4">
