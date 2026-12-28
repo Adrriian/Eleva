@@ -20,7 +20,7 @@ export default function PageComponentTermo() {
     const router = useRouter();
     const { usuario } = useUser();
     const [passos, setPassos] = useState({
-        dados: true,
+        dados: false,
         termos: false,
         plano: false
     })
