@@ -31,7 +31,6 @@ export default function PageComponentTermo() {
                 <div className="flex items-center justify-center gap-2">
                     <img src="/assests/logo/logo3.svg" className="w-10" />
                     <h1 className="font-bold font-comfortaa text-bordo-vibrante text-3xl text-center">Eleva</h1>
-                    <ThemeToggle />
                 </div>
                 <div className="mt-10 flex gap-2 justify-center items-center lg:hidden">
                     <div className="flex gap-5 justify-center items-center">
