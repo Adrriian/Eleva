@@ -21,7 +21,7 @@ export default function PageComponentTermo() {
     const { usuario } = useUser();
     const [passos, setPassos] = useState({
         dados: true,
-        termos: false,
+        termos: true,
         plano: false
     })
 
@@ -101,7 +101,7 @@ export default function PageComponentTermo() {
                                 </div>
                             </div>
                         </div>
-                        <div className={`${passos.dados === false ? 'flex' : 'hidden'} h-4/5 flex flex-col gap-5`}>
+                        <div className={`${passos.dados === false ? 'flex' : 'hidden'} mt-10 h-4/5 flex flex-col gap-5`}>
                             <div className="flex flex-col gap-3 ">
                                 <h1 className="w-fit">Nome Completo</h1>
                                 <InputComponente width={"3xs:w-xs"} lucide={User} type={'text'} placeholder={'Digite seu nome Completo'} />
@@ -114,11 +114,11 @@ export default function PageComponentTermo() {
                                 <h1>Telefone</h1>
                                 <InputComponente width={"3xs:w-xs"} lucide={Smartphone} type={'number'} placeholder={'Digite seu Telefone'} />
                             </div>
-                            <div className="w-full">
+                            <div className="w-full mt-5">
                                 <Btn title="Salvar e Continuar" lucide={ArrowRightToLine} />
                             </div>
                         </div>
-                        <div className={`${passos.dados === true && passos.termos === false ? 'flex' : 'hidden'} "gap-7 overflow-y-scroll p-3 h-4/5 flex flex-col`}>
+                        <div className={`${passos.dados === true && passos.termos === false ? 'flex' : 'hidden'} "gap-7 overflow-y-scroll p-3 h-60 flex flex-col lg:h-4/5`}>
                             <div className="flex flex-col items-center justify-center gap-3 border-b-2 border-fundo-secundario">
                                 <FileSpreadsheet size={80} className="text-bordo-vibrante" />
                                 <h1 className="text-xl text-texto-quarto font-bold">TERMOS DE SERVIÇO</h1>
@@ -306,7 +306,7 @@ export default function PageComponentTermo() {
                         </div>
                     </div>
                 </div>
-                <div className="pb-5 w-4/5 lg:hidden">
+                <div className={`${passos.dados === false && passos.termos === false || passos.termos === true && passos.plano === false ? "hidden" : 'flex'} pb-5 w-4/5 lg:hidden`}>
                     <TrueTerm term={async () => {
                         setLoading(true)
                         try {
